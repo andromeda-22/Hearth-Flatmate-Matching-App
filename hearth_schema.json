@@ -1,0 +1,1495 @@
+{
+  "tables": [
+    {
+      "name": "accounts",
+      "description": "Login and identity information for each account.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY",
+            "DEFAULT gen_random_uuid()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "email",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "UNIQUE",
+            "NOT NULL"
+          ],
+          "indexes": [
+            "idx_accounts_email_unique"
+          ]
+        },
+        {
+          "name": "password_hash",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "is_email_verified",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT false"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "updated_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_accounts_email_unique",
+          "fields": [
+            "email"
+          ],
+          "is_unique": true
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "description": "Core profile data for each Hearth user.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": true,
+          "references": "accounts.id",
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "full_name",
+          "sql_type": "VARCHAR(120)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "age",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (age BETWEEN 18 AND 120)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "gender",
+          "sql_type": "VARCHAR(30)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "occupation_type",
+          "sql_type": "VARCHAR(30)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "occupation_detail",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "preferred_location",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_users_visibility",
+            "idx_users_budget_range"
+          ]
+        },
+        {
+          "name": "budget_min",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL"
+          ],
+          "indexes": [
+            "idx_users_budget_range"
+          ]
+        },
+        {
+          "name": "budget_max",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "CHECK (budget_max >= budget_min)"
+          ],
+          "indexes": [
+            "idx_users_budget_range"
+          ]
+        },
+        {
+          "name": "budget_currency",
+          "sql_type": "CHAR(3)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "housing_status",
+          "sql_type": "VARCHAR(30)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_users_visibility"
+          ]
+        },
+        {
+          "name": "about_you",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "is_visible",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT true"
+          ],
+          "indexes": [
+            "idx_users_visibility"
+          ]
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "updated_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "id",
+          "references_table": "accounts",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_users_visibility",
+          "fields": [
+            "is_visible",
+            "housing_status",
+            "preferred_location"
+          ],
+          "is_unique": false
+        },
+        {
+          "name": "idx_users_budget_range",
+          "fields": [
+            "budget_min",
+            "budget_max"
+          ],
+          "is_unique": false
+        }
+      ]
+    },
+    {
+      "name": "user_lifestyle",
+      "description": "Lifestyle sliders describing how the user lives.",
+      "fields": [
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "cleanliness_level",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (cleanliness_level BETWEEN 1 AND 5)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "social_level",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (social_level BETWEEN 1 AND 5)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "schedule_preference",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (schedule_preference BETWEEN 1 AND 5)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "noise_tolerance",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (noise_tolerance BETWEEN 1 AND 5)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "cooking_frequency",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "CHECK (cooking_frequency BETWEEN 1 AND 5)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "updated_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "user_preferences",
+      "description": "Preferences describing what the user wants in a flatmate.",
+      "fields": [
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "smoking",
+          "sql_type": "VARCHAR(20)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "drinking_frequency",
+          "sql_type": "VARCHAR(20)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "pets_preference",
+          "sql_type": "VARCHAR(20)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "dietary_preference",
+          "sql_type": "VARCHAR(30)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "guest_policy",
+          "sql_type": "VARCHAR(30)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "additional_info",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "updated_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "preference_dealbreakers",
+      "description": "Boolean dealbreakers and final details for each user.",
+      "fields": [
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "no_smoking",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "no_pets_allowed",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "must_be_pet_friendly",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "must_be_very_clean",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "must_be_quiet",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "must_be_social",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "veg_household_only",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "other_notes",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "housing_info",
+      "description": "Listings for users who already have a flat and need roommates.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [
+            "UNIQUE"
+          ],
+          "indexes": [
+            "uq_housing_info_user_id"
+          ]
+        },
+        {
+          "name": "neighborhood",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_housing_info_search"
+          ]
+        },
+        {
+          "name": "address_summary",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "rent_min",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_housing_info_search"
+          ]
+        },
+        {
+          "name": "rent_max",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_housing_info_search"
+          ]
+        },
+        {
+          "name": "currency",
+          "sql_type": "CHAR(3)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "rooms_available",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "total_rooms",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "move_in_date",
+          "sql_type": "DATE",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "lease_length_months",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "notes",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_housing_info_user_id",
+          "fields": [
+            "user_id"
+          ],
+          "is_unique": true
+        },
+        {
+          "name": "idx_housing_info_search",
+          "fields": [
+            "neighborhood",
+            "rent_min",
+            "rent_max"
+          ],
+          "is_unique": false
+        }
+      ]
+    },
+    {
+      "name": "looking_for_housing",
+      "description": "Search preferences for users who are looking for housing.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [
+            "UNIQUE"
+          ],
+          "indexes": [
+            "uq_looking_for_housing_user_id"
+          ]
+        },
+        {
+          "name": "preferred_neighborhood_1",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "idx_looking_pref_neighborhood1"
+          ]
+        },
+        {
+          "name": "preferred_neighborhood_2",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "preferred_neighborhood_3",
+          "sql_type": "VARCHAR(255)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "budget_min",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "budget_max",
+          "sql_type": "INTEGER",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "budget_currency",
+          "sql_type": "CHAR(3)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "ideal_move_in_earliest",
+          "sql_type": "DATE",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "ideal_move_in_latest",
+          "sql_type": "DATE",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "desired_flatmate_count",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "notes",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_looking_for_housing_user_id",
+          "fields": [
+            "user_id"
+          ],
+          "is_unique": true
+        },
+        {
+          "name": "idx_looking_pref_neighborhood1",
+          "fields": [
+            "preferred_neighborhood_1"
+          ],
+          "is_unique": false
+        }
+      ]
+    },
+    {
+      "name": "matches",
+      "description": "Overall compatibility scores between pairs of users.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": [
+            "uq_matches_user_pair",
+            "matches_user_idx"
+          ]
+        },
+        {
+          "name": "other_user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": [
+            "uq_matches_user_pair"
+          ]
+        },
+        {
+          "name": "overall_score",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": [
+            "matches_user_idx"
+          ]
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        },
+        {
+          "field": "other_user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_matches_user_pair",
+          "fields": [
+            "user_id",
+            "other_user_id"
+          ],
+          "is_unique": true
+        },
+        {
+          "name": "matches_user_idx",
+          "fields": [
+            "user_id",
+            "overall_score"
+          ],
+          "is_unique": false
+        }
+      ]
+    },
+    {
+      "name": "match_dimension_scores",
+      "description": "Per-dimension compatibility breakdown for a match.",
+      "fields": [
+        {
+          "name": "match_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": true,
+          "references": "matches.id",
+          "constraints": [
+            "PRIMARY KEY (composite)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "dimension_key",
+          "sql_type": "VARCHAR(50)",
+          "swift_type": "String",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY (composite)"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "label",
+          "sql_type": "VARCHAR(100)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "score",
+          "sql_type": "SMALLINT",
+          "swift_type": "Int",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "description",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "match_id",
+        "dimension_key"
+      ],
+      "foreign_keys": [
+        {
+          "field": "match_id",
+          "references_table": "matches",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "conversations",
+      "description": "One-to-one message threads between two users.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "user1_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": [
+            "uq_conversations_user_pair"
+          ]
+        },
+        {
+          "name": "user2_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": [
+            "uq_conversations_user_pair"
+          ]
+        },
+        {
+          "name": "last_message_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "user1_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        },
+        {
+          "field": "user2_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_conversations_user_pair",
+          "fields": [
+            "user1_id",
+            "user2_id"
+          ],
+          "is_unique": true
+        }
+      ]
+    },
+    {
+      "name": "messages",
+      "description": "Individual messages sent within a conversation.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "conversation_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "conversations.id",
+          "constraints": [],
+          "indexes": [
+            "idx_messages_conversation"
+          ]
+        },
+        {
+          "name": "sender_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "receiver_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "content",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "sent_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "NOT NULL",
+            "DEFAULT now()"
+          ],
+          "indexes": [
+            "idx_messages_conversation"
+          ]
+        },
+        {
+          "name": "is_read",
+          "sql_type": "BOOLEAN",
+          "swift_type": "Bool",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT false"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "conversation_id",
+          "references_table": "conversations",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        },
+        {
+          "field": "sender_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        },
+        {
+          "field": "receiver_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_messages_conversation",
+          "fields": [
+            "conversation_id",
+            "sent_at"
+          ],
+          "is_unique": false
+        }
+      ]
+    },
+    {
+      "name": "reports",
+      "description": "User reports for moderation.",
+      "fields": [
+        {
+          "name": "id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": true,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "PRIMARY KEY"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "reporter_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "reported_user_id",
+          "sql_type": "UUID",
+          "swift_type": "UUID",
+          "is_primary_key": false,
+          "is_foreign_key": true,
+          "references": "users.id",
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "reason",
+          "sql_type": "VARCHAR(120)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "description",
+          "sql_type": "TEXT",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "status",
+          "sql_type": "VARCHAR(20)",
+          "swift_type": "String",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [],
+          "indexes": []
+        },
+        {
+          "name": "created_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        },
+        {
+          "name": "updated_at",
+          "sql_type": "TIMESTAMPTZ",
+          "swift_type": "Date",
+          "is_primary_key": false,
+          "is_foreign_key": false,
+          "references": null,
+          "constraints": [
+            "DEFAULT now()"
+          ],
+          "indexes": []
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": [
+        {
+          "field": "reporter_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        },
+        {
+          "field": "reported_user_id",
+          "references_table": "users",
+          "references_field": "id",
+          "on_delete": null,
+          "on_update": null
+        }
+      ],
+      "indexes": []
+    }
+  ]
+}
