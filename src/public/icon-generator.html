@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearth Icon Generator</title>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #D96F4E;
+      margin-bottom: 24px;
+    }
+    
+    canvas {
+      border: 1px solid #ddd;
+      margin: 20px 0;
+      display: none;
+    }
+    
+    .icon-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .icon-item {
+      text-align: center;
+    }
+    
+    .icon-item img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .icon-item p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    button {
+      background: #D96F4E;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    
+    button:hover {
+      background: #c05f3e;
+    }
+    
+    .instructions {
+      background: #fffbf7;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #D96F4E;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🏠 Hearth App Icon Generator</h1>
+    
+    <div class="instructions">
+      <h3>Instructions:</h3>
+      <p>1. Click "Generate Icons" to create all required app icons</p>
+      <p>2. Right-click each icon and "Save Image As..." with the filename shown</p>
+      <p>3. Save all icons to your /public folder</p>
+      <p>4. Icons will work for iOS home screen, splash screens, and all PWA requirements</p>
+    </div>
+    
+    <button onclick="generateAllIcons()">Generate All Icons</button>
+    
+    <div class="icon-preview" id="iconPreview"></div>
+    <canvas id="canvas"></canvas>
+  </div>
+  
+  <script>
+    const sizes = [
+      { size: 16, name: 'icon-16.png' },
+      { size: 32, name: 'icon-32.png' },
+      { size: 144, name: 'icon-144.png' },
+      { size: 152, name: 'icon-152.png' },
+      { size: 167, name: 'icon-167.png' },
+      { size: 180, name: 'icon-180.png' },
+      { size: 192, name: 'icon-192.png' },
+      { size: 512, name: 'icon-512.png' }
+    ];
+    
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      canvas.width = size;
+      canvas.height = size;
+      
+      // Background
+      ctx.fillStyle = '#D96F4E';
+      ctx.fillRect(0, 0, size, size);
+      
+      // House icon
+      const padding = size * 0.2;
+      const houseWidth = size - (padding * 2);
+      const houseHeight = size - (padding * 2);
+      const houseX = padding;
+      const houseY = padding;
+      
+      ctx.fillStyle = '#FFFBF7';
+      ctx.strokeStyle = '#FFFBF7';
+      ctx.lineWidth = size * 0.05;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      
+      // Draw house
+      ctx.beginPath();
+      // Roof
+      ctx.moveTo(houseX + houseWidth / 2, houseY);
+      ctx.lineTo(houseX + houseWidth, houseY + houseHeight * 0.35);
+      ctx.lineTo(houseX, houseY + houseHeight * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      
+      // House body
+      ctx.fillRect(
+        houseX + houseWidth * 0.1,
+        houseY + houseHeight * 0.35,
+        houseWidth * 0.8,
+        houseHeight * 0.65
+      );
+      
+      // Door
+      ctx.fillStyle = '#D96F4E';
+      const doorWidth = houseWidth * 0.25;
+      const doorHeight = houseHeight * 0.4;
+      const doorX = houseX + (houseWidth - doorWidth) / 2;
+      const doorY = houseY + houseHeight - doorHeight;
+      
+      ctx.fillRect(doorX, doorY, doorWidth, doorHeight);
+      
+      // Window
+      ctx.fillRect(
+        houseX + houseWidth * 0.6,
+        houseY + houseHeight * 0.5,
+        houseWidth * 0.2,
+        houseHeight * 0.2
+      );
+    }
+    
+    function generateAllIcons() {
+      const canvas = document.getElementById('canvas');
+      const preview = document.getElementById('iconPreview');
+      preview.innerHTML = '';
+      
+      sizes.forEach(({ size, name }) => {
+        drawIcon(canvas, size);
+        const dataUrl = canvas.toDataURL('image/png');
+        
+        const item = document.createElement('div');
+        item.className = 'icon-item';
+        
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        img.alt = name;
+        
+        const label = document.createElement('p');
+        label.textContent = name;
+        
+        const downloadBtn = document.createElement('button');
+        downloadBtn.textContent = 'Download';
+        downloadBtn.onclick = () => {
+          const link = document.createElement('a');
+          link.download = name;
+          link.href = dataUrl;
+          link.click();
+        };
+        
+        item.appendChild(img);
+        item.appendChild(label);
+        item.appendChild(downloadBtn);
+        preview.appendChild(item);
+      });
+      
+      // Generate splash screens
+      generateSplashScreens(canvas, preview);
+    }
+    
+    function generateSplashScreens(canvas, preview) {
+      const splashSizes = [
+        { width: 750, height: 1334, name: 'splash-750.png' },
+        { width: 1125, height: 2436, name: 'splash-1125.png' },
+        { width: 1242, height: 2688, name: 'splash-1242.png' },
+        { width: 1536, height: 2048, name: 'splash-1536.png' },
+        { width: 1668, height: 2388, name: 'splash-1668.png' },
+        { width: 2048, height: 2732, name: 'splash-2048.png' }
+      ];
+      
+      splashSizes.forEach(({ width, height, name }) => {
+        const ctx = canvas.getContext('2d');
+        canvas.width = width;
+        canvas.height = height;
+        
+        // Background
+        ctx.fillStyle = '#FFFBF7';
+        ctx.fillRect(0, 0, width, height);
+        
+        // Draw centered icon
+        const iconSize = Math.min(width, height) * 0.3;
+        const iconX = (width - iconSize) / 2;
+        const iconY = (height - iconSize) / 2;
+        
+        // Icon background circle
+        ctx.fillStyle = '#D96F4E';
+        ctx.beginPath();
+        ctx.arc(width / 2, height / 2, iconSize / 2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // House icon
+        const padding = iconSize * 0.25;
+        const houseWidth = iconSize - (padding * 2);
+        const houseHeight = iconSize - (padding * 2);
+        const houseX = iconX + padding;
+        const houseY = iconY + padding;
+        
+        ctx.fillStyle = '#FFFBF7';
+        
+        // Roof
+        ctx.beginPath();
+        ctx.moveTo(houseX + houseWidth / 2, houseY);
+        ctx.lineTo(houseX + houseWidth, houseY + houseHeight * 0.35);
+        ctx.lineTo(houseX, houseY + houseHeight * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        
+        // House body
+        ctx.fillRect(
+          houseX + houseWidth * 0.1,
+          houseY + houseHeight * 0.35,
+          houseWidth * 0.8,
+          houseHeight * 0.65
+        );
+        
+        // Door
+        ctx.fillStyle = '#D96F4E';
+        const doorWidth = houseWidth * 0.25;
+        const doorHeight = houseHeight * 0.4;
+        const doorX = houseX + (houseWidth - doorWidth) / 2;
+        const doorY = houseY + houseHeight - doorHeight;
+        
+        ctx.fillRect(doorX, doorY, doorWidth, doorHeight);
+        
+        // Window
+        ctx.fillRect(
+          houseX + houseWidth * 0.6,
+          houseY + houseHeight * 0.5,
+          houseWidth * 0.2,
+          houseHeight * 0.2
+        );
+        
+        // App name
+        ctx.fillStyle = '#2D2424';
+        ctx.font = `bold ${iconSize * 0.15}px Plus Jakarta Sans, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Hearth', width / 2, height / 2 + iconSize / 2 + iconSize * 0.25);
+        
+        const dataUrl = canvas.toDataURL('image/png');
+        
+        const item = document.createElement('div');
+        item.className = 'icon-item';
+        
+        const img = document.createElement('img');
+        img.src = dataUrl;
+        img.alt = name;
+        img.style.borderRadius = '0';
+        
+        const label = document.createElement('p');
+        label.textContent = name;
+        
+        const downloadBtn = document.createElement('button');
+        downloadBtn.textContent = 'Download';
+        downloadBtn.onclick = () => {
+          const link = document.createElement('a');
+          link.download = name;
+          link.href = dataUrl;
+          link.click();
+        };
+        
+        item.appendChild(img);
+        item.appendChild(label);
+        item.appendChild(downloadBtn);
+        preview.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

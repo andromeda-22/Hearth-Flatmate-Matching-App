@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearth - Sample Profiles Viewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #FFFBF7;
+      padding: 20px;
+      color: #2D2424;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    header {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    h1 {
+      color: #D96F4E;
+      margin-bottom: 8px;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #D96F4E;
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: #7A6F6F;
+    }
+    
+    .filters {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2D2424;
+    }
+    
+    select, input {
+      padding: 8px 12px;
+      border: 1px solid #F5E6D3;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .profile-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D96F4E, #B35336);
+      display: flex;
+      align-items: center;
+      justify-center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    
+    .profile-info h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    
+    .profile-info p {
+      font-size: 13px;
+      color: #7A6F6F;
+    }
+    
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    
+    .badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .badge-has-flat {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+    
+    .badge-looking {
+      background: #E3F2FD;
+      color: #1565C0;
+    }
+    
+    .badge-flexible {
+      background: #F5F5F5;
+      color: #616161;
+    }
+    
+    .traits {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    
+    .trait {
+      background: #FFF9F5;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #7A6F6F;
+      border: 1px solid #F5E6D3;
+    }
+    
+    .bio {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #2D2424;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .details {
+      font-size: 12px;
+      color: #7A6F6F;
+      border-top: 1px solid #F5E6D3;
+      padding-top: 12px;
+    }
+    
+    .details-row {
+      display: flex;
+      justify-between;
+      margin-bottom: 4px;
+    }
+    
+    button {
+      background: #D96F4E;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    button:hover {
+      background: #B35336;
+    }
+    
+    .export-btn {
+      float: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏠 Hearth Sample Profiles Viewer</h1>
+      <p>View all 100 generated sample profiles for development and testing</p>
+      <button class="export-btn" onclick="exportToJSON()">Export to JSON</button>
+    </header>
+    
+    <div class="stats" id="stats"></div>
+    
+    <div class="filters">
+      <h3 style="margin-bottom: 16px;">Filters</h3>
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label>Housing Status</label>
+          <select id="filterHousing" onchange="filterProfiles()">
+            <option value="">All</option>
+            <option value="has-flat">Has Flat</option>
+            <option value="looking">Looking</option>
+            <option value="flexible">Flexible</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Role</label>
+          <select id="filterRole" onchange="filterProfiles()">
+            <option value="">All</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Graduate">Graduate</option>
+            <option value="Working Professional">Working Professional</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Neighborhood</label>
+          <select id="filterNeighborhood" onchange="filterProfiles()"></select>
+        </div>
+        <div class="filter-group">
+          <label>Search</label>
+          <input type="text" id="searchQuery" placeholder="Name, program, hobbies..." oninput="filterProfiles()">
+        </div>
+      </div>
+    </div>
+    
+    <div class="profiles-grid" id="profilesGrid"></div>
+  </div>
+  
+  <script type="module">
+    import { SAMPLE_PROFILES } from '../data/sampleProfiles.ts';
+    
+    let profiles = SAMPLE_PROFILES;
+    let filteredProfiles = profiles;
+    
+    function renderStats() {
+      const stats = document.getElementById('stats');
+      
+      const housingStats = {
+        'has-flat': profiles.filter(p => p.housingStatus === 'has-flat').length,
+        'looking': profiles.filter(p => p.housingStatus === 'looking').length,
+        'flexible': profiles.filter(p => p.housingStatus === 'flexible').length
+      };
+      
+      const roleStats = {
+        'Undergraduate': profiles.filter(p => p.role === 'Undergraduate').length,
+        'Graduate': profiles.filter(p => p.role === 'Graduate').length,
+        'Working Professional': profiles.filter(p => p.role === 'Working Professional').length
+      };
+      
+      stats.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-value">${profiles.length}</div>
+          <div class="stat-label">Total Profiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">${housingStats['has-flat']}</div>
+          <div class="stat-label">Has Flat</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">${housingStats['looking']}</div>
+          <div class="stat-label">Looking</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">${roleStats['Undergraduate']}</div>
+          <div class="stat-label">Undergrads</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">${roleStats['Graduate']}</div>
+          <div class="stat-label">Grad Students</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">${roleStats['Working Professional']}</div>
+          <div class="stat-label">Professionals</div>
+        </div>
+      `;
+    }
+    
+    function renderNeighborhoodFilter() {
+      const neighborhoods = [...new Set(profiles.map(p => p.neighborhood))].sort();
+      const select = document.getElementById('filterNeighborhood');
+      select.innerHTML = '<option value="">All Neighborhoods</option>' +
+        neighborhoods.map(n => `<option value="${n}">${n}</option>`).join('');
+    }
+    
+    function getInitials(name) {
+      const parts = name.split(' ');
+      return parts.length >= 2 ? 
+        parts[0][0] + parts[1][0] : 
+        name.slice(0, 2).toUpperCase();
+    }
+    
+    function getBadgeClass(status) {
+      if (status === 'has-flat') return 'badge-has-flat';
+      if (status === 'looking') return 'badge-looking';
+      return 'badge-flexible';
+    }
+    
+    function getBadgeText(status) {
+      if (status === 'has-flat') return '🏠 Has Flat';
+      if (status === 'looking') return '🔍 Looking';
+      return '🤝 Flexible';
+    }
+    
+    function renderProfiles(profilesToRender) {
+      const grid = document.getElementById('profilesGrid');
+      
+      if (profilesToRender.length === 0) {
+        grid.innerHTML = '<p>No profiles found matching your filters.</p>';
+        return;
+      }
+      
+      grid.innerHTML = profilesToRender.map(profile => `
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="avatar">${getInitials(profile.name)}</div>
+            <div class="profile-info">
+              <h3>${profile.name}, ${profile.age}</h3>
+              <p>${profile.pronouns}</p>
+            </div>
+          </div>
+          
+          <div class="badges">
+            <span class="badge ${getBadgeClass(profile.housingStatus)}">${getBadgeText(profile.housingStatus)}</span>
+          </div>
+          
+          <div class="traits">
+            ${profile.traitHighlights.map(t => `<span class="trait">${t}</span>`).join('')}
+          </div>
+          
+          <p class="bio">${profile.bio}</p>
+          
+          <div class="details">
+            <div class="details-row">
+              <span>Role:</span>
+              <strong>${profile.role}</strong>
+            </div>
+            <div class="details-row">
+              <span>Program:</span>
+              <strong>${profile.program}</strong>
+            </div>
+            ${profile.university ? `
+            <div class="details-row">
+              <span>University:</span>
+              <strong>${profile.university}</strong>
+            </div>
+            ` : ''}
+            <div class="details-row">
+              <span>Location:</span>
+              <strong>${profile.neighborhood}</strong>
+            </div>
+            <div class="details-row">
+              <span>Budget:</span>
+              <strong>$${profile.budget.min}-${profile.budget.max}/mo</strong>
+            </div>
+            <div class="details-row">
+              <span>Cleanliness:</span>
+              <strong>${profile.cleanliness}/5</strong>
+            </div>
+            <div class="details-row">
+              <span>Social Energy:</span>
+              <strong>${profile.socialEnergy}/5</strong>
+            </div>
+            <div class="details-row">
+              <span>Hobbies:</span>
+              <strong>${profile.hobbies.slice(0, 3).join(', ')}</strong>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    window.filterProfiles = function() {
+      const housingFilter = document.getElementById('filterHousing').value;
+      const roleFilter = document.getElementById('filterRole').value;
+      const neighborhoodFilter = document.getElementById('filterNeighborhood').value;
+      const searchQuery = document.getElementById('searchQuery').value.toLowerCase();
+      
+      filteredProfiles = profiles.filter(profile => {
+        if (housingFilter && profile.housingStatus !== housingFilter) return false;
+        if (roleFilter && profile.role !== roleFilter) return false;
+        if (neighborhoodFilter && profile.neighborhood !== neighborhoodFilter) return false;
+        if (searchQuery) {
+          const searchText = `${profile.name} ${profile.program} ${profile.hobbies.join(' ')} ${profile.bio}`.toLowerCase();
+          if (!searchText.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+      
+      renderProfiles(filteredProfiles);
+    };
+    
+    window.exportToJSON = function() {
+      const dataStr = JSON.stringify(profiles, null, 2);
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(dataBlob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'hearth-sample-profiles.json';
+      link.click();
+    };
+    
+    // Initialize
+    renderStats();
+    renderNeighborhoodFilter();
+    renderProfiles(profiles);
+  </script>
+</body>
+</html>
