@@ -1,2 +1,28 @@
+# Node
 node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build
 build/
+dist/
+
+# macOS
+.DS_Store
+
+# Xcode user settings
+*.xcuserstate
+*.xcuserdata/
+DerivedData/
+
+# iOS build folders
+ios/Pods/
+ios/build/
+
+# Env files
+.env
+.env.local
+
+# Logs
+*.log
+.DS_Store

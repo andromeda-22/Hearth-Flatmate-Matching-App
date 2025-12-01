@@ -199,7 +199,7 @@ export function MessagingPage({ conversationId, onBack, onConversationClick, onV
     return (
       <div className="min-h-screen bg-[var(--background-cream)]">
         {/* Header */}
-        <div className="bg-white shadow-sm sticky top-0 z-10">
+        <div className="bg-white shadow-sm sticky top-0 z-10 pt-12">
           <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
             <h2>Messages</h2>
             <div className="flex gap-4">
@@ -257,7 +257,7 @@ export function MessagingPage({ conversationId, onBack, onConversationClick, onV
   return (
     <div className="h-screen bg-[var(--background-cream)] flex flex-col">
       {/* Chat Header */}
-      <div className="bg-white shadow-sm">
+      <div className="bg-white shadow-sm pt-12">
         <div className="max-w-md mx-auto px-6 py-4 flex items-center gap-4">
           <button onClick={onBack} className="text-[var(--text-secondary)] hover:text-[var(--primary-terracotta)]">
             <ChevronLeft size={24} />

@@ -303,20 +303,20 @@ export function MatchDetailPage({ matchId, onBack, onSendMessage }: MatchDetailP
         {/* Floating Buttons */}
         <button
           onClick={onBack}
-          className="absolute top-6 left-6 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white"
+          className="absolute top-14 left-6 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white"
         >
           <ChevronLeft size={20} />
         </button>
         
         <button
           onClick={() => setShowMenu(!showMenu)}
-          className="absolute top-6 right-6 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white"
+          className="absolute top-14 right-6 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white"
         >
           <MoreVertical size={20} />
         </button>
         
         {showMenu && (
-          <div className="absolute top-16 right-6 w-40 bg-white border border-[var(--border)] shadow-lg rounded-md z-50">
+          <div className="absolute top-24 right-6 w-40 bg-white border border-[var(--border)] shadow-lg rounded-md z-50">
             <button
               onClick={() => setShowReportModal(true)}
               className="w-full px-4 py-2 text-left text-[var(--text-primary)] hover:bg-gray-100"
@@ -543,7 +543,7 @@ export function MatchDetailPage({ matchId, onBack, onSendMessage }: MatchDetailP
       
       {/* Bottom Sticky CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border)] shadow-lg">
-        <div className="max-w-md mx-auto px-6 py-4">
+        <div className="max-w-md mx-auto px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <Button 
             variant="primary" 
             size="large"

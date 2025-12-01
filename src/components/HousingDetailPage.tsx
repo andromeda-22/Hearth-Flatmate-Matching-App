@@ -214,7 +214,7 @@ export function HousingDetailPage({
       </div>
 
       {/* Fixed Bottom Actions */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border-light)] px-6 py-4 safe-area-bottom">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border-light)] px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <div className="max-w-md mx-auto flex gap-3">
           <Button 
             variant="secondary" 

@@ -102,7 +102,7 @@ export function SwipeInterface({
 
       {/* Card Stack */}
       <div className="relative px-6 pt-4 pb-32">
-        <div className="relative h-[calc(100vh-340px)] max-h-[600px]">
+        <div className="relative" style={{ height: 'calc(100vh - 380px)' }}>
           {/* Next Card (Background) */}
           {hasMoreUsers && users[currentIndex + 1] && (
             <div className="absolute inset-0">
@@ -119,41 +119,28 @@ export function SwipeInterface({
             showInfo={showInfo}
             onViewProfile={() => onViewProfile(currentUser.id)}
           />
+          
+          {/* Action Buttons - At Card Bottom Corners */}
+          <div className="absolute bottom-4 left-3 right-3 pointer-events-none">
+            <div className="flex items-center justify-between pointer-events-auto">
+              {/* Pass Button - Bottom Left */}
+              <button
+                onClick={handlePass}
+                className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform active:scale-95 z-20"
+              >
+                <X size={28} className="text-red-500" />
+              </button>
+
+              {/* Like Button - Bottom Right */}
+              <button
+                onClick={handleLike}
+                className="w-16 h-16 bg-[var(--primary-terracotta)] rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform active:scale-95 z-20"
+              >
+                <Heart size={28} className="text-white fill-white" />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="fixed bottom-16 left-0 right-0 bg-white border-t border-[var(--border-light)] px-6 py-6 safe-area-bottom">
-        <div className="flex items-center justify-center gap-6 max-w-md mx-auto">
-          {/* Pass Button */}
-          <button
-            onClick={handlePass}
-            className="w-16 h-16 bg-white border-2 border-[var(--border-medium)] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-95"
-          >
-            <X size={28} className="text-[var(--text-secondary)]" />
-          </button>
-
-          {/* Info Button */}
-          <button
-            onClick={() => setShowInfo(!showInfo)}
-            className="w-12 h-12 bg-[var(--primary-terracotta)]/10 rounded-full flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
-          >
-            <Info size={20} className="text-[var(--primary-terracotta)]" />
-          </button>
-
-          {/* Like Button */}
-          <button
-            onClick={handleLike}
-            className="w-16 h-16 bg-[var(--primary-terracotta)] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform active:scale-95"
-          >
-            <Heart size={28} className="text-white fill-white" />
-          </button>
-        </div>
-
-        {/* Keyboard Shortcuts Hint */}
-        <p className="text-center text-xs text-[var(--text-secondary)] mt-4">
-          Swipe left to pass • Swipe right to like
-        </p>
       </div>
     </div>
   );
@@ -201,8 +188,8 @@ function SwipeCard({
       whileTap={{ cursor: 'grabbing' }}
     >
       <div className="w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden cursor-grab active:cursor-grabbing">
-        {/* Photo */}
-        <div className="relative h-[65%]">
+        {/* Photo - Full Height */}
+        <div className="relative h-full">
           <ImageWithFallback
             src={user.photos[0]}
             alt={user.name}
@@ -238,118 +225,44 @@ function SwipeCard({
             <span className="text-3xl font-bold text-red-500">NOPE</span>
           </motion.div>
 
-          {/* User Info Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-            <div className="flex items-end justify-between mb-2">
-              <div>
+          {/* User Info Overlay - Positioned Higher Up */}
+          <div className="absolute bottom-16 left-0 right-0 p-6 text-white">
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1">
                 <h2 className="text-3xl mb-1">{user.name}, {user.age}</h2>
-                <p className="text-sm opacity-90 flex items-center gap-1">
+                <p className="text-sm opacity-90 flex items-center gap-1 mb-2">
                   <MapPin size={14} />
                   {user.location}
                 </p>
+                
+                {/* Quick Info Icons */}
+                <div className="flex items-center gap-3 text-xs opacity-90">
+                  {user.occupation === 'student' ? (
+                    <span className="flex items-center gap-1">
+                      <GraduationCap size={14} />
+                      Student
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1">
+                      <Briefcase size={14} />
+                      Professional
+                    </span>
+                  )}
+                  <span className="flex items-center gap-1">
+                    <Home size={14} />
+                    {user.hasHousing ? 'Has Housing' : 'Seeking'}
+                  </span>
+                </div>
               </div>
+              
               <button
-                onClick={onShowInfo}
-                className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                onClick={onViewProfile}
+                className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors flex-shrink-0"
               >
                 <Info size={20} />
               </button>
             </div>
           </div>
-        </div>
-
-        {/* Info Section */}
-        <div className="h-[35%] overflow-y-auto p-6 space-y-4">
-          {!showInfo ? (
-            <>
-              {/* Quick Info */}
-              <div className="flex items-center gap-4 text-sm">
-                {user.occupation === 'student' ? (
-                  <span className="flex items-center gap-1 text-[var(--text-secondary)]">
-                    <GraduationCap size={16} />
-                    Student
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-1 text-[var(--text-secondary)]">
-                    <Briefcase size={16} />
-                    Professional
-                  </span>
-                )}
-                <span className="flex items-center gap-1 text-[var(--text-secondary)]">
-                  <Home size={16} />
-                  {user.hasHousing ? 'Has Housing' : 'Looking for Housing'}
-                </span>
-              </div>
-
-              {/* Bio */}
-              <p className="text-[var(--text-secondary)]">
-                {user.bio || 'No bio yet'}
-              </p>
-
-              {/* View Full Profile Button */}
-              <button
-                onClick={onViewProfile}
-                className="w-full py-3 bg-[var(--background-cream)] text-[var(--primary-terracotta)] rounded-xl flex items-center justify-center gap-2 hover:bg-[var(--primary-terracotta)]/10 transition-colors"
-              >
-                <Info size={18} />
-                View Full Profile
-              </button>
-            </>
-          ) : (
-            <>
-              {/* Detailed Info */}
-              <div className="space-y-3">
-                <div>
-                  <h4 className="text-sm text-[var(--text-secondary)] mb-1">Lifestyle</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {user.preferences.cleanliness && (
-                      <span className="px-3 py-1 bg-[var(--background-cream)] rounded-full text-sm">
-                        🧹 {user.preferences.cleanliness}
-                      </span>
-                    )}
-                    {user.preferences.sleepSchedule && (
-                      <span className="px-3 py-1 bg-[var(--background-cream)] rounded-full text-sm">
-                        😴 {user.preferences.sleepSchedule}
-                      </span>
-                    )}
-                    {user.preferences.guests && (
-                      <span className="px-3 py-1 bg-[var(--background-cream)] rounded-full text-sm">
-                        👥 {user.preferences.guests}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="text-sm text-[var(--text-secondary)] mb-1">Budget</h4>
-                  <p className="text-sm">${user.preferences.budget?.min || 0} - ${user.preferences.budget?.max || 0}/month</p>
-                </div>
-
-                {user.preferences.petsOwned && (
-                  <div>
-                    <h4 className="text-sm text-[var(--text-secondary)] mb-1">Pets</h4>
-                    <p className="text-sm">{user.preferences.petsOwned}</p>
-                  </div>
-                )}
-
-                <div>
-                  <h4 className="text-sm text-[var(--text-secondary)] mb-1">Looking For</h4>
-                  <p className="text-sm">
-                    {user.hasHousing ? `${user.lookingForRoommatesCount || 1} roommate${(user.lookingForRoommatesCount || 1) > 1 ? 's' : ''}` : 'Housing and roommate(s)'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Message Button */}
-              <button
-                onClick={onViewProfile}
-                className="w-full py-3 bg-[var(--primary-terracotta)] text-white rounded-xl flex items-center justify-center gap-2 hover:bg-[var(--primary-terracotta-dark)] transition-colors"
-              >
-                <MessageCircle size={18} />
-                Send Message
-              </button>
-            </>
-          )}
         </div>
       </div>
     </motion.div>

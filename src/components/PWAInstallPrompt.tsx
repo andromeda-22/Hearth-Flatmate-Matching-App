@@ -86,7 +86,7 @@ export function PWAInstallPrompt() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
-      <div className="mx-auto max-w-[375px] bg-white shadow-lg border-t border-[#F5E6D3]">
+      <div className="mx-auto max-w-[375px] bg-white shadow-lg border-t border-[#F5E6D3] pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <div className="p-4">
           <button
             onClick={handleDismiss}

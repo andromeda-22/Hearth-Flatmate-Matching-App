@@ -158,7 +158,7 @@ export function PostListingPage({ onBack, onComplete }: PostListingPageProps) {
       </div>
 
       {/* Navigation Buttons */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border-light)] px-6 py-4">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border-light)] px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         <div className="flex gap-3">
           <Button
             variant="secondary"

@@ -157,7 +157,7 @@ export function PreferenceForm({ initialData, onComplete, onBack }: PreferenceFo
       
       {/* Bottom Navigation Bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border)] shadow-lg">
-        <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-md mx-auto px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] flex items-center justify-between">
           <button
             onClick={handleBack}
             className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--primary-terracotta)] transition-colors"

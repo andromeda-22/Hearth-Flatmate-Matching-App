@@ -222,9 +222,9 @@ export function MatchesPage({ onMatchClick, onMessageClick, onProfileClick, onFi
   };
   
   return (
-    <div className="min-h-screen bg-[var(--background-cream)]">
+    <div className="min-h-screen bg-[var(--background-cream)] pb-24">
       {/* Top Navigation Bar */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <div className="bg-white shadow-sm sticky top-0 z-10 pt-12">
         <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Back button for guest users */}

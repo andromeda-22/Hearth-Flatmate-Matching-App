@@ -108,7 +108,7 @@ export function PreferenceFormFlow({ onComplete, onBack }: PreferenceFormFlowPro
   return (
     <div className="min-h-screen bg-[var(--background-cream)] flex flex-col">
       {/* Header with Progress */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <div className="bg-white shadow-sm sticky top-0 z-10 pt-12">
         <div className="max-w-md mx-auto px-6 py-4">
           <ProgressBar current={currentStep + 1} total={steps.length} />
         </div>
@@ -122,18 +122,19 @@ export function PreferenceFormFlow({ onComplete, onBack }: PreferenceFormFlowPro
       </div>
       
       {/* Bottom Navigation Bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border)] shadow-lg">
-        <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[var(--border)] shadow-lg pb-8">
+        <div className="max-w-md mx-auto px-6 pt-4 flex items-center justify-between">
           <button
             onClick={handleBack}
-            className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--primary-terracotta)] transition-colors"
+            className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--primary-terracotta)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled={currentStep === 0 && !onBack}
           >
             <ChevronLeft size={20} />
             <span>Back</span>
           </button>
           
-          <Button onClick={handleNext}>
-            {currentStep < steps.length - 1 ? 'Continue' : 'Complete'}
+          <Button onClick={handleNext} disabled={saving}>
+            {saving ? 'Saving...' : currentStep < steps.length - 1 ? 'Continue' : 'Complete'}
           </Button>
         </div>
       </div>

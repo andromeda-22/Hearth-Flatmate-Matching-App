@@ -79,9 +79,9 @@ export function MyProfilePage({ onBack, onEditPreferences, onChangePhoto, onSett
   if (prefs.workFromHome) keyTraits.push('Works from home');
   
   return (
-    <div className="min-h-screen bg-[var(--background-cream)] pb-8">
+    <div className="min-h-screen bg-[var(--background-cream)] pb-24">
       {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <div className="bg-white shadow-sm sticky top-0 z-10 pt-12">
         <div className="max-w-md mx-auto px-6 py-4 flex items-center justify-between">
           <button 
             onClick={onBack}

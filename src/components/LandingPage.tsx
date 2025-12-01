@@ -38,8 +38,8 @@ export function LandingPage({ onGetStarted, onLogin, onGuestBrowse }: LandingPag
         
         {/* Hero Content */}
         <div className="relative z-10 w-full px-6 text-center text-white flex flex-col items-center">
-          {/* Logo - 40px margin from top */}
-          <div className="mt-10 mb-8">
+          {/* Logo - 64px margin from top (48px notch + 16px spacing) */}
+          <div className="mt-16 mb-8">
             <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-2xl">
               <HearthLogo size={48} />
               <h1 className="text-3xl" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>Hearth</h1>

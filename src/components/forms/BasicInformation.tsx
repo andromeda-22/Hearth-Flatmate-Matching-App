@@ -20,32 +20,16 @@ export function BasicInformation({ data, updateData }: FormStepProps) {
       
       <Card>
         <div className="space-y-4">
-          <Input
-            label="Full Name"
-            type="text"
-            placeholder="Enter your full name"
-            value={data.fullName || ''}
-            onChange={(e) => updateData({ fullName: e.target.value })}
-          />
-          
-          <Input
-            label="Age"
-            type="number"
-            placeholder="Enter your age"
-            value={data.age || ''}
-            onChange={(e) => updateData({ age: Number(e.target.value) })}
-          />
-          
           {/* Pronouns - Segmented Control */}
           <div>
             <label className="block mb-2">Pronouns</label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {['She/Her', 'He/Him', 'They/Them', 'Other'].map((pronoun) => (
                 <button
                   key={pronoun}
                   type="button"
                   onClick={() => updateData({ pronouns: pronoun })}
-                  className={`py-3 px-2 rounded-xl border-2 transition-all text-sm ${
+                  className={`py-3 px-3 rounded-xl border-2 transition-all ${
                     data.pronouns === pronoun
                       ? 'border-[var(--primary-terracotta)] bg-[var(--primary-terracotta)]/10 text-[var(--primary-terracotta)]'
                       : 'border-gray-200 hover:border-gray-300'

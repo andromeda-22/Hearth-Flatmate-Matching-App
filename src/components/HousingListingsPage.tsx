@@ -91,7 +91,7 @@ export function HousingListingsPage({
   }, [priceRange, selectedBoroughs, minBedrooms, maxBedrooms, petsAllowed, furnished, availableNow]);
 
   return (
-    <div className="min-h-screen bg-[var(--background-cream)]">
+    <div className="min-h-screen bg-[var(--background-cream)] pb-24">
       <HearthHeader 
         title="Housing" 
         onBack={onBack}
@@ -296,7 +296,8 @@ export function HousingListingsPage({
       {onPostListing && (
         <button
           onClick={onPostListing}
-          className="fixed bottom-20 right-6 z-40 w-14 h-14 bg-[var(--primary-terracotta)] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+          className="fixed right-6 z-40 w-14 h-14 bg-[var(--primary-terracotta)] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+          style={{ bottom: 'calc(7rem + env(safe-area-inset-bottom))' }}
           aria-label="Post a listing"
         >
           <Plus size={28} />
